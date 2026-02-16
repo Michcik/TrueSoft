@@ -1,0 +1,155 @@
+╔═══════════════════════════════════════════════════════════════╗
+║       TRUESOFT - QUICK START GUIDE                            ║
+║       SQL Database Project + Stored Procedures                ║
+╚═══════════════════════════════════════════════════════════════╝
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 1: EXTRACT & COPY
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Extract the downloaded ZIP file
+2. Copy ALL contents to:
+   C:\Users\48667\source\repos\TrueSoft
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 2: OPEN SOLUTION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Navigate to: C:\Users\48667\source\repos\TrueSoft
+2. Double-click: TrueSoft.sln
+3. Visual Studio opens with TWO projects:
+   ✓ TrueSoft (WinForms app)
+   ✓ TrueSoft.Database (SQL Database Project)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 3: PUBLISH DATABASE (CRITICAL!)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+In Visual Studio:
+
+1. In Solution Explorer, RIGHT-CLICK "TrueSoft.Database"
+2. Select "Publish..."
+3. In the Publish Database window:
+   
+   Target database connection:
+   - Click "Edit..."
+   - Server name: (localdb)\mssqllocaldb
+   - Authentication: Windows Authentication
+   - Database name: TrueSoftDB
+   - Click "Test Connection" → Should say "Success!"
+   - Click "OK"
+
+4. Click "Publish" button
+5. Wait for green checkmark: ✅ "Publish succeeded"
+
+This creates:
+✓ TrueSoftDB database
+✓ Products & Categories tables
+✓ 6 stored procedures
+✓ Sample data (10 products, 5 categories)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+STEP 4: RUN THE APPLICATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. In Solution Explorer, RIGHT-CLICK "TrueSoft" project
+2. Select "Set as Startup Project"
+3. Press F5 (or click green "Start" button)
+
+The Product Management window opens!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+WHAT YOU'LL SEE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Product cards showing 10 sample products
+✓ Search box to find products
+✓ Add Product button (green)
+✓ Edit/Delete buttons on each card
+✓ Status bar showing counts
+✓ Professional, modern UI
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+KEY DIFFERENCE: STORED PROCEDURES!
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+This solution uses STORED PROCEDURES instead of inline SQL:
+
+✓ uspGetAllProducts     - Get all products
+✓ uspGetProductById     - Get product by ID  
+✓ uspInsertProduct      - Add new product
+✓ uspUpdateProduct      - Update product
+✓ uspDeleteProduct      - Delete product
+✓ uspSearchProducts     - Search products
+
+Benefits:
+✓ Better performance
+✓ SQL injection protection
+✓ Database logic in database
+✓ Version controlled with SQL project
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+VIEW THE DATABASE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+In Visual Studio:
+
+1. View menu → SQL Server Object Explorer
+2. Expand: SQL Server → (localdb)\mssqllocaldb
+3. Expand: Databases → TrueSoftDB
+4. Expand: Tables → See Products, Categories
+5. Expand: Programmability → Stored Procedures → See all 6 procs
+
+Right-click any stored procedure → View Code
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+TROUBLESHOOTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+❌ "Database tables not found"
+✅ SOLUTION: Publish TrueSoft.Database project first!
+
+❌ "Cannot connect to (localdb)\mssqllocaldb"
+✅ SOLUTION: Start LocalDB
+   Open Command Prompt:
+   sqllocaldb start mssqllocaldb
+
+❌ SQL Project won't publish
+✅ SOLUTION: Install "Data storage and processing" workload
+   In Visual Studio Installer
+
+❌ App crashes on startup
+✅ SOLUTION: Make sure database is published
+   Check connection string in ServiceConfiguration.cs
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PROJECT STRUCTURE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+TrueSoft.sln (Solution with 2 projects)
+│
+├── TrueSoft (C# WinForms)
+│   ├── Uses Dependency Injection
+│   ├── MVC Pattern with Base Classes
+│   ├── Calls stored procedures via Dapper
+│   └── Professional UI
+│
+└── TrueSoft.Database (SQL Project)
+    ├── Table definitions
+    ├── Stored procedures
+    ├── Seed data
+    └── Version controlled!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+NEXT STEPS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. ✅ Explore the app - add, edit, delete products
+2. ✅ View stored procedures in SQL Server Object Explorer
+3. ✅ Read README.md for detailed documentation
+4. ✅ Try modifying a stored procedure
+5. ✅ Add your own stored procedure
+
+╔═══════════════════════════════════════════════════════════════╗
+║  YOU NOW HAVE A PROFESSIONAL, ENTERPRISE-READY SOLUTION!      ║
+╚═══════════════════════════════════════════════════════════════╝
